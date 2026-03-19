@@ -1,0 +1,17 @@
+<div
+  id="chat_room"
+  hx-swap-oob="beforeend">
+  <li
+    id="message"
+    class="flex items-start gap-3 my-2 justify-start">
+    <h1
+      class="text-[8px] font-semibold whitespace-nowrap rounded-lg px-2 py-1 text-indigo-200">
+      {{ .ClientID }}:
+    </h1>
+
+    <p
+      class="break-words rounded-2xl p-3 border text-sm shadow-sm bg-white/5 border-white/10 text-slate-100">
+      {{ .Text }}
+    </p>
+  </li>
+</div>

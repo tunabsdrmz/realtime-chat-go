@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- HTMX -->
+    <script
+      src="https://unpkg.com/htmx.org@1.9.10"
+      integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC"
+      crossorigin="anonymous"></script>
+    <!-- HTMX Websockets extension https://htmx.org/extensions/web-sockets/ -->
+    <script src="https://unpkg.com/htmx.org/dist/ext/ws.js"></script>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Chat</title>
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100">
+    <div class="mx-auto max-w-3xl px-4 py-10">
+      <header class="mb-6 text-center">
+        <h1 class="text-3xl font-semibold tracking-tight">Realtime Chat</h1>
+        <p class="mt-2 text-sm text-slate-300">WebSocket + HTMX</p>
+      </header>
+
+      <section
+        class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-4 sm:p-6">
+        <div
+          hx-ext="ws"
+          ws-connect="/ws"
+          class="flex flex-col gap-4">
+          <div
+            class="max-h-[65vh] overflow-y-auto rounded-xl border border-white/10 bg-black/20 p-3">
+            <ul
+              id="chat_room"
+              hx-swap="beforeend"
+              hx-swap-oob="beforeend"
+              class="space-y-1"></ul>
+          </div>
+
+          <form
+            id="form"
+            ws-send
+            hx-reset-on-success
+            class="flex gap-2">
+            <input
+              name="text"
+              type="text"
+              autocomplete="off"
+              class="flex-1 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-slate-100 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-indigo-400/60 focus:border-indigo-300/60"
+              placeholder="Type your message" />
+            <button
+              type="submit"
+              class="rounded-xl bg-indigo-500 px-4 py-3 font-medium text-white shadow-sm hover:bg-indigo-400 active:scale-[0.98] outline-none focus:ring-2 focus:ring-indigo-400/60">
+              Send
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
